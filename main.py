@@ -122,6 +122,11 @@ def main():
         with open ("./forecast.txt", "w") as f:
             f.write("Connection to weather API failed.")
             notifier.send(title = "Error", message = "Connection to weather API failed.")
+    except requests.exceptions.JSONDecodeError:
+        with open ("./forecast.txt", "w") as f:
+                f.write("Invalid JSON")
+                notifier.send(title = "Error", message = "Invalid JSON")
+
 
    
    
