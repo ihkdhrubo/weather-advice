@@ -12,8 +12,15 @@ def main():
     THRESHOLD = 8 #threshold for jacket set to 8 degrees celsius
     jacket = False
     umbrella = False
-    with open ("./location.txt", "r") as file:
-        lines = file.read().strip().split("\n") #extracting lines from location file.
+    try:
+        with open ("./location.txt", "r") as file:
+            lines = file.read().strip().split("\n") #extracting lines from location file.
+    except FileNotFoundError:
+        with open ("./forecast.txt", "w") as f:
+                f.write("error: File location.txt not found in current directory")
+                notifier.send(title = "Error", message = "File location.txt not found in current directory")
+                return 
+
 
     #invalid location file format
     if (len(lines) != 1):
