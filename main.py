@@ -40,7 +40,7 @@ def main():
         "language": "en"
     } 
     try: 
-        response = requests.get("https://geocoding-api.open-meteo.com/v1/search", params = params)
+        response = requests.get("https://geocoding-api.open-meteo.com/v1/search", params = params, timeout = 10)
         data = response.json()
         latitude = 0
         longitude = 0
@@ -78,7 +78,7 @@ def main():
             "forecast_days" : 2,
             "timezone" : timezone
         }   
-        response = requests.get("https://api.open-meteo.com/v1/forecast", params = params)
+        response = requests.get("https://api.open-meteo.com/v1/forecast", params = params, timeout = 10)
         data = response.json()
         forecast_temp = []
         precipitation_probability = []
@@ -124,8 +124,12 @@ def main():
             notifier.send(title = "Error", message = "Connection to weather API failed.")
     except requests.exceptions.JSONDecodeError:
         with open ("./forecast.txt", "w") as f:
-                f.write("Invalid JSON")
-                notifier.send(title = "Error", message = "Invalid JSON")
+            f.write("Invalid JSON")
+            notifier.send(title = "Error", message = "Invalid JSON")
+    except requests.exceptions.Timeout:
+        with open ("./forecast.txt", "w") as f:
+            f.write("Weather API timed out")
+            notifier.send(title = "Error", message = "Weather API timed out")
 
 
    
