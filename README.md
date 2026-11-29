@@ -166,6 +166,10 @@ Features I haven't built yet but plan to
 - [ ] Automatic location detection
 - [ ] Dynamic jacket threshold based on response from user.
 
+## Video Walkthrough
+
+[Watch the Weather Advice walkthrough on YouTube](https://youtu.be/j-gFSFDYXKw)
+
 
 ## Author
 
