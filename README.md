@@ -158,7 +158,7 @@ These examples assume your script is named `main.py` and your virtual environmen
 6. **Test the task:** Open **Task Scheduler Library**, right-click **Weather Advice**, and select **Run**. Check that `forecast.txt` has a new modification time and that it contains the jacket and umbrella recommendations.
 
 
-## Roadmap
+## Roadmap: completed and planned features
 
 Features I haven't built yet but plan to
 
